@@ -2,6 +2,31 @@
 
 UE5 CommonUI 방식의 레이어 UI 스택입니다. 화면을 이름 있는 레이어(Game · GameMenu · Menu · Modal)에 Push하면, 어떤 화면이 보이고 입력을 받는지, 뒤로가기가 어디로 가는지, 게임 입력을 막고 게임을 멈춰야 하는지를 스택이 정합니다.
 
+## 한눈에 보기
+화면은 레이어에 쌓입니다. **맨 위 화면 하나만** 입력과 뒤로가기를 받습니다.
+
+```
+ Modal     │
+ Menu      │ 일시정지 메뉴   ◀ 입력·뒤로가기를 받음, 게임 멈춤
+ GameMenu  │ 인벤토리          보이기만 함
+ Game      │ HUD               보이기만 함
+```
+
+```mermaid
+flowchart LR
+    Code["게임 코드"] -- "Push(레이어, 프리팹)" --> Router["UIRouter<br/>프리팹 생성·풀링"]
+    Back["UIBackInput<br/>Esc · B 버튼"] -- "뒤로가기" --> Router
+    Router --> Layout["UILayout<br/>쌓기 규칙 (순수 C#)"]
+    Layout -- "켜기·끄기·포커스" --> Views["화면들"]
+    Layout -- "커서·일시정지" --> Bridge["UIGameBridge<br/>커서, timeScale"]
+    Layout -- "입력 모드" --> Maps["UIInputModeActionMaps<br/>플레이어 입력 켜고 끄기"]
+```
+
+- **UIRouter**: 화면을 만들고, 닫히면 풀에 넣어 다시 씁니다.
+- **UILayout**: 무엇을 보여 주고 누가 입력을 받을지 정합니다. 엔진 없이 테스트합니다.
+- **화면**: 열려 있는 동안 원하는 것(커서 보이기, 게임 멈추기)만 적습니다.
+- **UIGameBridge · UIInputModeActionMaps**: 스택이 정한 값을 게임에 반영합니다.
+
 ## 왜 필요한가
 화면마다 Esc를 따로 들으면 이런 코드가 생깁니다.
 

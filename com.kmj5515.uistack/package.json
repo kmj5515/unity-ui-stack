@@ -1,0 +1,25 @@
+{
+  "name": "com.kmj5515.uistack",
+  "version": "1.0.0",
+  "displayName": "UI Stack",
+  "description": "CommonUI-style layered UI stack for Unity: activatable views pushed onto named layers (Game, GameMenu, Menu, Modal), a single back-input owner, per-view input config (input mode, cursor) and game pause, gamepad focus restore and view pooling. The layer logic is a pure C# core, fully testable without the engine.\n\nUE5 CommonUI 방식의 레이어 UI 스택: 화면을 이름 있는 레이어에 Push, 뒤로가기 단일 처리, 화면별 입력 설정(입력 모드·커서)과 일시정지, 게임패드 포커스 복원, 화면 풀링. 레이어 규칙은 엔진 없는 순수 C# 코어.",
+  "unity": "6000.0",
+  "author": {
+    "name": "kmj5515",
+    "url": "https://github.com/kmj5515"
+  },
+  "documentationUrl": "https://github.com/kmj5515/unity-ui-stack#readme",
+  "changelogUrl": "https://github.com/kmj5515/unity-ui-stack/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/kmj5515/unity-ui-stack/blob/main/LICENSE.md",
+  "keywords": [
+    "ui",
+    "ui stack",
+    "layer",
+    "commonui",
+    "back button",
+    "gamepad focus"
+  ],
+  "dependencies": {
+    "com.unity.ugui": "2.0.0"
+  }
+}
